@@ -1,6 +1,9 @@
 import {
   beforeEach,
-  describe, expect, test, vi
+  describe,
+  expect,
+  test,
+  vi
 } from 'vitest'
 
 import '../dist/full.js'

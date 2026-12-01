@@ -174,11 +174,9 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
     _oldValue: unknown,
     value: string
   ) {
-    if (
-      !this._lottieInstance
+    if (!this._lottieInstance
       || !this.shadow
-      || !this._container
-    ) {
+      || !this._container) {
       return
     }
 
@@ -432,7 +430,9 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
 
       // Load the resource
       const {
-        animations, isDotLottie, manifest
+        animations,
+        isDotLottie,
+        manifest
       } = await getAnimationData(src)
 
       if (!animations?.every(isLottie)) {
@@ -458,30 +458,26 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
 
       this._isDotLottie = isDotLottie
       this._animations = animations
-      this._manifest = manifest ?? {
-        animations: [{
-          autoplay: !this.animateOnScroll && !this.playOnVisible && this.autoplay,
-          direction: this.direction,
-          id: createElementID(),
-          loop: this.loop,
-          mode: this.mode,
-          speed: this.speed,
-        }],
-      }
+      this._manifest = manifest ?? {animations: [{
+        autoplay: !this.animateOnScroll && !this.playOnVisible && this.autoplay,
+        direction: this.direction,
+        id: createElementID(),
+        loop: this.loop,
+        mode: this.mode,
+        speed: this.speed,
+      }]}
 
       // Clear previous animation, if any
       this._clearPrevious()
 
       this.playerState = PlayerState.Stopped
-      if (
-        !this.animateOnScroll
+      if (!this.animateOnScroll
         // !this.playOnVisible &&
         && (
           this.autoplay
           || this._multiAnimationSettings[this._currentAnimation]?.autoplay
           || this.playOnVisible
-        )
-      ) {
+        )) {
         this.playerState = PlayerState.Playing
       }
 
@@ -511,12 +507,10 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
       }
 
       // Start playing if autoplay is enabled
-      if (
-        (this.autoplay
-          || this.animateOnScroll
-          || this.playOnVisible)
-        && this.direction === -1
-      ) {
+      if ((this.autoplay
+        || this.animateOnScroll
+        || this.playOnVisible)
+      && this.direction === -1) {
         this.seek('99%')
       }
 
@@ -593,7 +587,9 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
    * Name: string, oldValue: string, newValue: string.
    */
   override propertyChangedCallback(
-    name: string, _oldValue: unknown, value: unknown
+    name: string,
+    _oldValue: unknown,
+    value: unknown
   ) {
     if (!this.shadow) {
       return
@@ -626,13 +622,11 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
       elements.prev.hidden = !value
     }
 
-    if (
-      name === '_isSettingsOpen'
+    if (name === '_isSettingsOpen'
       && typeof value === 'boolean'
       && elements.popover
       && elements.convert
-      && elements.snapshot
-    ) {
+      && elements.snapshot) {
       elements.popover.hidden = !value
       elements.convert.hidden = !this.canConvert
     }
@@ -684,11 +678,9 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
     this._seeker = percentage
 
     // Send lottie player to the new frame
-    if (
-      (this.playerState === PlayerState.Playing
-        || this.playerState === PlayerState.Frozen)
-      && this._playerState.prev === PlayerState.Playing
-    ) {
+    if ((this.playerState === PlayerState.Playing
+      || this.playerState === PlayerState.Frozen)
+    && this._playerState.prev === PlayerState.Playing) {
       this._lottieInstance.goToAndPlay(frame, true)
       this.playerState = PlayerState.Playing
 
@@ -887,7 +879,9 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
     }
 
     const {
-      currentFrame, playDirection, totalFrames
+      currentFrame,
+      playDirection,
+      totalFrames
     } = this._lottieInstance
 
     if (this.playerState === PlayerState.Playing) {
@@ -965,11 +959,9 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
    * Handles click and drag actions on the progress track.
    */
   protected _handleSeekChange({ target }: Event) {
-    if (
-      !(target instanceof HTMLInputElement)
+    if (!(target instanceof HTMLInputElement)
       || !this._lottieInstance
-      || isNaN(Number(target.value))
-    ) {
+      || isNaN(Number(target.value))) {
       return
     }
 
@@ -1077,9 +1069,7 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
     }
 
     if (this._animations.length > 1) {
-      if (
-        this._multiAnimationSettings[this._currentAnimation + 1]?.autoplay
-      ) {
+      if (this._multiAnimationSettings[this._currentAnimation + 1]?.autoplay) {
         this.next()
 
         return
@@ -1099,12 +1089,10 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
 
     this.playerState = PlayerState.Completed
 
-    this.dispatchEvent(new CustomEvent(PlayerEvent.Complete, {
-      detail: {
-        frame: currentFrame,
-        seeker: this._seeker,
-      },
-    }))
+    this.dispatchEvent(new CustomEvent(PlayerEvent.Complete, {detail: {
+      frame: currentFrame,
+      seeker: this._seeker,
+    }}))
   }
 
   private _dataFailed() {
@@ -1128,12 +1116,10 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
 
     this._seeker = Math.round(currentFrame / totalFrames * 100)
 
-    this.dispatchEvent(new CustomEvent(PlayerEvent.Frame, {
-      detail: {
-        frame: currentFrame,
-        seeker: this._seeker,
-      },
-    }))
+    this.dispatchEvent(new CustomEvent(PlayerEvent.Frame, {detail: {
+      frame: currentFrame,
+      seeker: this._seeker,
+    }}))
   }
 
   /**
@@ -1155,9 +1141,7 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
     // Loop
     let hasLoop = Boolean(this.loop)
 
-    if (
-      currentAnimationManifest?.loop !== undefined
-    ) {
+    if (currentAnimationManifest?.loop !== undefined) {
       hasLoop = Boolean(currentAnimationManifest.loop)
     }
     if (currentAnimationSettings?.loop !== undefined) {
@@ -1167,9 +1151,7 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
     // Autoplay
     let hasAutoplay = Boolean(this.autoplay)
 
-    if (
-      currentAnimationManifest?.autoplay !== undefined
-    ) {
+    if (currentAnimationManifest?.autoplay !== undefined) {
       hasAutoplay = Boolean(currentAnimationManifest.autoplay)
     }
     if (currentAnimationSettings?.autoplay !== undefined) {
@@ -1301,8 +1283,7 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
     this.dispatchEvent(new CustomEvent(PlayerEvent.Loop))
 
     if (this._isBounce) {
-      this._lottieInstance.goToAndStop(playDirection === -1 ? inPoint : outPoint * 0.99,
-        true)
+      this._lottieInstance.goToAndStop(playDirection === -1 ? inPoint : outPoint * 0.99, true)
 
       this._lottieInstance.setDirection((playDirection * -1) as AnimationDirection)
 
@@ -1313,8 +1294,7 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
       }, this.intermission)
     }
 
-    this._lottieInstance.goToAndStop(playDirection === -1 ? outPoint * 0.99 : inPoint,
-      true)
+    this._lottieInstance.goToAndStop(playDirection === -1 ? outPoint * 0.99 : inPoint, true)
 
     return setTimeout(() => {
       if (!this.animateOnScroll) {
@@ -1382,10 +1362,8 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
       return
     }
 
-    if (
-      document.hidden
-      && this.playerState === PlayerState.Playing
-    ) {
+    if (document.hidden
+      && this.playerState === PlayerState.Playing) {
       this._freeze()
 
       return
@@ -1432,10 +1410,8 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
 
       this.dispatchEvent(new CustomEvent(isPrevious ? PlayerEvent.Previous : PlayerEvent.Next))
 
-      if (
-        this._multiAnimationSettings[this._currentAnimation]?.autoplay
-        ?? this.autoplay
-      ) {
+      if (this._multiAnimationSettings[this._currentAnimation]?.autoplay
+        ?? this.autoplay) {
         if (this.animateOnScroll) {
           // Get instant scroll position
           this.applyScrollProgress()
@@ -1495,13 +1471,17 @@ export abstract class DotLottiePlayerBase extends ScrollElement {
     }
 
     window[method](
-      'focus', this._handleWindowBlur as EventListener, {
+      'focus',
+      this._handleWindowBlur as EventListener,
+      {
         capture: false,
         passive: true,
       }
     )
     window[method](
-      'blur', this._handleWindowBlur as EventListener, {
+      'blur',
+      this._handleWindowBlur as EventListener,
+      {
         capture: false,
         passive: true,
       }

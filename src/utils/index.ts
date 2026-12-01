@@ -49,10 +49,7 @@ export const aspectRatio = (objectFit: ObjectFit) => {
     return res
   },
 
-  isEnum = <T extends Record<string, string | number>>(
-    val: unknown,
-    _enum: T
-  ): val is T[keyof T] => {
+  isEnum = <T extends Record<string, string | number>>(val: unknown, _enum: T): val is T[keyof T] => {
     if (val === undefined || val === null) {
       return false
     }

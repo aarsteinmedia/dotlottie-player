@@ -259,8 +259,7 @@ export function renderControls(this: DotLottiePlayerBase) {
   handleButtons.call(this)
 }
 
-export function updatePlayPauseButton(togglePlay: HTMLButtonElement,
-  state: PlayerState) {
+export function updatePlayPauseButton(togglePlay: HTMLButtonElement, state: PlayerState) {
   const isActive = state === PlayerState.Playing || state === PlayerState.Paused
 
   togglePlay.dataset.active = isActive.toString()

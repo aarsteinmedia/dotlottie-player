@@ -1,5 +1,8 @@
 import type {
-  AnimationData, AnimationDirection, AnimationItem, HTMLBooleanAttribute
+  AnimationData,
+  AnimationDirection,
+  AnimationItem,
+  HTMLBooleanAttribute
 } from '@aarsteinmedia/lottie-web'
 
 import {
@@ -14,7 +17,9 @@ import styles from '@/styles.css'
 import { isEnum, parseHTMLBooleans } from '@/utils'
 import { IS_DEV } from '@/utils/constants'
 import {
-  MouseOut, ObjectFit, PlayerState
+  MouseOut,
+  ObjectFit,
+  PlayerState
 } from '@/utils/enums'
 
 const getStyles = async () => {
@@ -317,8 +322,7 @@ export abstract class BaseElement extends PropertyCallbackElement {
    * Resizing to container (Deprecated).
    */
   set preserveAspectRatio(value: PreserveAspectRatio | null) {
-    this.setAttribute('preserveAspectRatio',
-      value || PreserveAspectRatio.Contain)
+    this.setAttribute('preserveAspectRatio', value || PreserveAspectRatio.Contain)
   }
 
   get preserveAspectRatio() {

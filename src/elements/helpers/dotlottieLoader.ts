@@ -1,5 +1,7 @@
 import type {
-  AddAnimationParams, ConvertParams, Result
+  AddAnimationParams,
+  ConvertParams,
+  Result
 } from '@aarsteinmedia/lottie-web'
 
 type Convert = (params: ConvertParams) => Promise<Result>

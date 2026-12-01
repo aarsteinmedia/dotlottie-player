@@ -7,7 +7,9 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import flexbugs from 'postcss-flexbugs-fixes'
 import {
-  defineConfig, type Plugin, type RollupOptions
+  defineConfig,
+  type Plugin,
+  type RollupOptions
 } from 'rollup'
 import { dts } from 'rollup-plugin-dts'
 import template from 'rollup-plugin-html-literals'
@@ -26,13 +28,11 @@ interface InputsDef {
   name: Version
 }
 
-interface MinifyOptions {
-  parts: {
-    text: string;
-    start: number;
-    end: number;
-  }[]
-}
+interface MinifyOptions {parts: {
+  text: string
+  start: number
+  end: number
+}[]}
 
 /**
  * Strip all comments (incl. JSDoc) without minifying:
@@ -77,31 +77,41 @@ const isProd = process.env.NODE_ENV !== 'development',
   inputs: readonly InputsDef[] = [
     {
       file: resolve(
-        __dirname, 'src', 'full.ts'
+        __dirname,
+        'src',
+        'full.ts'
       ),
       name: 'full'
     },
     {
       file: resolve(
-        __dirname, 'src', 'light.ts'
+        __dirname,
+        'src',
+        'light.ts'
       ),
       name: 'light'
     },
     {
       file: resolve(
-        __dirname, 'src', 'svg.ts'
+        __dirname,
+        'src',
+        'svg.ts'
       ),
       name: 'svg'
     },
     {
       file: resolve(
-        __dirname, 'src', 'canvas.ts'
+        __dirname,
+        'src',
+        'canvas.ts'
       ),
       name: 'canvas'
     },
     {
       file: resolve(
-        __dirname, 'src', 'utilities.ts'
+        __dirname,
+        'src',
+        'utilities.ts'
       ),
       name: 'utilities'
     }
@@ -122,20 +132,20 @@ const isProd = process.env.NODE_ENV !== 'development',
         : [],
     }),
     replace({
-      preventAssignment: true,
+      'preventAssignment': true,
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV)
     }),
     template({
       include: [resolve(
-        __dirname, 'src', '**'
+        __dirname,
+        'src',
+        '**'
       )],
-      options: {
-        shouldMinify({ parts }: MinifyOptions) {
-          // Templates marked with a /* HTML */ comment are untagged,
-          // so match on the markup itself
-          return parts.some(({ text }) => markup.test(text))
-        },
-      },
+      options: {shouldMinify({ parts }: MinifyOptions) {
+        // Templates marked with a /* HTML */ comment are untagged,
+        // so match on the markup itself
+        return parts.some(({ text }) => markup.test(text))
+      }},
     }),
     json({ compact: true }),
     nodeResolve({
@@ -146,32 +156,38 @@ const isProd = process.env.NODE_ENV !== 'development',
   ],
 
   unpkgPlugins = ((): Plugin[] =>
-    isProd ? [
-      ...plugins(),
-      minify(),
-      pluginSummary(),
-    ] : plugins())(),
+    isProd
+      ? [
+        ...plugins(),
+        minify(),
+        pluginSummary(),
+      ]
+      : plugins())(),
 
   modulePlugins = ((): Plugin[] =>
-    isProd ? [
-      ...plugins(true),
-      stripComments(),
-      pluginSummary()
-    ] : [
-      ...plugins(true),
-      serve({
-        browser: 'firefox',
-        open: true,
-      }),
-      livereload(),
-    ])(),
+    isProd
+      ? [
+        ...plugins(true),
+        stripComments(),
+        pluginSummary()
+      ]
+      : [
+        ...plugins(true),
+        serve({
+          browser: 'firefox',
+          open: true,
+        }),
+        livereload(),
+      ])(),
 
-  jsInput = Object.fromEntries(inputs.map((i) => [i.name, i.file])),
-  dtsInput = Object.fromEntries(inputs.map((i) => [i.name, resolve(
-    __dirname, 'types', `${i.name}.d.ts`
+  jsInput = Object.fromEntries(inputs.map(i => [i.name, i.file])),
+  dtsInput = Object.fromEntries(inputs.map(i => [i.name, resolve(
+    __dirname,
+    'types',
+    `${i.name}.d.ts`
   )])),
 
-  unpkgs = inputs.filter(({ name }) => name !== 'utilities').map((input) => defineConfig({
+  unpkgs = inputs.filter(({ name }) => name !== 'utilities').map(input => defineConfig({
     input: input.file,
     output: {
       exports: 'named',
@@ -213,10 +229,12 @@ let output: RollupOptions | RollupOptions[]
 
 if (isProd) {
   output = [...unpkgs, ...modules]
-} else {
+}
+else {
   if (type === 'iife') {
     output = unpkgs[ver]
-  } else {
+  }
+  else {
     output = modules[ver]
   }
 }

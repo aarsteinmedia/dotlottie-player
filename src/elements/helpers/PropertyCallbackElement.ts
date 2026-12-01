@@ -31,7 +31,9 @@ export abstract class PropertyCallbackElement extends HTMLElement {
       this[cachedValue] = initialValue
 
       Object.defineProperty(
-        this, observedProperties[i] ?? '', {
+        this,
+        observedProperties[i] ?? '',
+        {
           get() {
           // eslint-disable-next-line @typescript-eslint/no-unsafe-return
             return this[cachedValue]
@@ -41,7 +43,9 @@ export abstract class PropertyCallbackElement extends HTMLElement {
 
             this[cachedValue] = value
             this.propertyChangedCallback(
-              observedProperties[i], oldValue, value
+              observedProperties[i],
+              oldValue,
+              value
             )
           },
         }
@@ -50,7 +54,9 @@ export abstract class PropertyCallbackElement extends HTMLElement {
   }
 
   propertyChangedCallback(
-    _name: string, _oldValue: unknown, _value: unknown
+    _name: string,
+    _oldValue: unknown,
+    _value: unknown
   ) {
     throw new Error(`${this.constructor.name}: Method propertyChangedCallback is not implemented`)
   }

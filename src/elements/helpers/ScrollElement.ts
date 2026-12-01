@@ -2,7 +2,9 @@ import { clamp, IS_SERVER } from '@aarsteinmedia/lottie-web/utils'
 
 import { BaseElement } from '@/elements/helpers/BaseElement'
 import {
-  HAS_IO_SUPPORT, reducedMotionQuery, HAS_VT_SUPPORT
+  HAS_IO_SUPPORT,
+  reducedMotionQuery,
+  HAS_VT_SUPPORT
 } from '@/utils/constants'
 import { PlayerState } from '@/utils/enums'
 
@@ -79,11 +81,9 @@ export abstract class ScrollElement extends BaseElement {
    * Add IntersectionObserver.
    */
   protected _addIntersectionObserver() {
-    if (
-      !this._container
+    if (!this._container
       || this._intersectionObserver
-      || !HAS_IO_SUPPORT
-    ) {
+      || !HAS_IO_SUPPORT) {
       return
     }
 
@@ -113,11 +113,9 @@ export abstract class ScrollElement extends BaseElement {
 
         return
       }
-      if (
-        !this.playOnVisible
+      if (!this.playOnVisible
         && this.playerState === PlayerState.Frozen
-        && !(this.autoplay && reducedMotionQuery?.matches)
-      ) {
+        && !(this.autoplay && reducedMotionQuery?.matches)) {
         this.play()
       }
 
@@ -145,7 +143,9 @@ export abstract class ScrollElement extends BaseElement {
       viewport = visualViewport?.height ?? innerHeight
 
     return clamp(
-      (viewport - top) / (viewport + height), 0, 1
+      (viewport - top) / (viewport + height),
+      0,
+      1
     )
   }
 
@@ -200,10 +200,8 @@ export abstract class ScrollElement extends BaseElement {
     if (!this.playOnVisible || reducedMotionQuery?.matches) {
       return
     }
-    if (
-      this.playerState === PlayerState.Completed
-      && !this.once
-    ) {
+    if (this.playerState === PlayerState.Completed
+      && !this.once) {
       this.playerState = PlayerState.Playing
       this._lottieInstance?.goToAndPlay(this.direction === 1 ? 0 : this._lottieInstance.totalFrames)
 

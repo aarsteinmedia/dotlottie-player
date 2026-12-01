@@ -1,7 +1,9 @@
 import { vitest } from 'vitest'
 
 Object.defineProperty(
-  window, 'matchMedia', {
+  window,
+  'matchMedia',
+  {
     value: vitest.fn().mockImplementation(query => ({
       addEventListener: vitest.fn(),
       addListener: vitest.fn(), // deprecated
