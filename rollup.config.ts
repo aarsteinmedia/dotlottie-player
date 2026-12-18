@@ -229,12 +229,10 @@ let output: RollupOptions | RollupOptions[]
 
 if (isProd) {
   output = [...unpkgs, ...modules]
-}
-else {
+} else {
   if (type === 'iife') {
     output = unpkgs[ver]
-  }
-  else {
+  } else {
     output = modules[ver]
   }
 }
